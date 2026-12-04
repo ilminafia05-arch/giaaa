@@ -1,19 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Web Pertamaku!</title>
+<title>biodata dirimu!</title>
 <style>
-body { font-family: Arial; text-align: center; background: #e0f7ff; padding: 50px; }
-h1 { color: #0077ff; }
-.box { background: white; padding: 20px; border-radius: 20px; display: inline-block; }
+body { font-family: Arial; text-align: center; background: linear-gradient(#ff9a9e, #fad0c4); padding: 30px; }
+.box { background: white; padding: 25px; border-radius: 20px; display: inline-block; width: 90%; max-width: 450px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+h1 { color: #ff5e8a; }
+input { width: 90%; padding: 10px; margin: 8px; border-radius: 10px; border: 2px solid #ffb6c1; }
+button { background: #ff5e8a; color: white; border: none; padding: 12px 25px; border-radius: 20px; font-size: 16px; cursor: pointer; }
+button:hover { background: #e04476; }
+#hasil { margin-top: 20px; background: #fff0f5; padding: 15px; border-radius: 15px; display: none; text-align: left; }
 </style>
 </head>
 <body>
 <div class="box">
-<h1>Halo! aku giaa 👋</h1>
-<p>Ini web pertamaku yang aku buat sendiri!</p>
-<p>Hobi ku: nonton anime </p>
-<p><b>Skor Latihan ku: 100!</b></p>
+<h1>hai kenalan yu 👋</h1>
+<p>isi dulu,nanti aku tebak </p>
+
+<input id="nama" placeholder="nama kamu siapa?">
+<input id="umur" placeholder="umur kamu berapa?">
+<input id="hobi" placeholder="hobi kamu apa?">
+<input id="cita" placeholder="makanan fav kamu apa?">
+<br><br>
+<button onclick="jawab()">kenalan!</button>
+
+<div id="hasil"></div>
 </div>
+
+<script>
+function jawab() {
+  let nama = document.getElementById("nama").value;
+  let umur = document.getElementById("umur").value;
+  let hobi = document.getElementById("hobi").value;
+  let cita = document.getElementById("makanan fav").value;
+
+  if (nama == "") {
+    alert("ehh namanya belum diisi!");
+    return;
+  }
+
+  document.getElementById("hasil").style.display = "block";
+  document.getElementById("hasil").innerHTML =
+  "<h3>✨ Ini Biodata Kamu ✨</h3>" +
+  "<p><b>Nama:</b> " + nama + "</p>" +
+  "<p><b>Umur:</b> " + umur + " tahun</p>" +
+  "<p><b>Hobi:</b> " + hobi + "</p>" +
+  "<p><b>Cita-cita:</b> " + cita + "</p>" +
+  "<p><b>Kesimpulan:</b> Wah, " + nama + " yang hobinya " + hobi + " waw " + makanan fav + " senang kenalan💪</p>";
+}
+</script>
 </body>
 </html>
