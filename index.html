@@ -1,53 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<title>biodata dirimu!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Buatan Giaela!</title>
 <style>
-body { font-family: Arial; text-align: center; background: linear-gradient(#ff9a9e, #fad0c4); padding: 30px; }
-.box { background: white; padding: 25px; border-radius: 20px; display: inline-block; width: 90%; max-width: 450px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-h1 { color: #ff5e8a; }
-input { width: 90%; padding: 10px; margin: 8px; border-radius: 10px; border: 2px solid #ffb6c1; }
-button { background: #ff5e8a; color: white; border: none; padding: 12px 25px; border-radius: 20px; font-size: 16px; cursor: pointer; }
-button:hover { background: #e04476; }
-#hasil { margin-top: 20px; background: #fff0f5; padding: 15px; border-radius: 15px; display: none; text-align: left; }
+  body { font-family: sans-serif; background: #ffe4f1; text-align: center; padding: 20px; }
+  .card { background: white; max-width: 400px; margin: auto; padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+  button { display: block; width: 100%; padding: 12px; margin: 8px 0; border: none; border-radius: 12px; background: #ff8fc0; color: white; font-size: 16px; cursor: pointer; }
+  button:hover { background: #ff6aae; }
+  #jawaban { margin-top: 15px; font-weight: bold; min-height: 30px; }
+  .benar { color: green; }
+  .salah { color: red; }
 </style>
 </head>
 <body>
-<div class="box">
-<h1>hai kenalan yu 👋</h1>
-<p>isi dulu,nanti aku tebak </p>
 
-<input id="nama" placeholder="nama kamu siapa?">
-<input id="umur" placeholder="umur kamu berapa?">
-<input id="hobi" placeholder="hobi kamu apa?">
-<input id="cita" placeholder="makanan fav kamu apa?">
-<br><br>
-<button onclick="jawab()">kenalan!</button>
-
-<div id="hasil"></div>
+<div class="card">
+  <h2>🎮 QUIZ SYUK!</h2>
+  <p>Skor Kamu: <span id="skor">0</span></p>
+  <h3 id="soal">Loading...</h3>
+  <div id="pilihan"></div>
+  <p id="jawaban"></p>
+  <button onclick="soalBerikutnya()">Soal Berikutnya ➡️</button>
+  <button onclick="ulang()" style="background:#aaa;">Ulang Dari Awal 🔄</button>
 </div>
 
 <script>
-function jawab() {
-  let nama = document.getElementById("nama").value;
-  let umur = document.getElementById("umur").value;
-  let hobi = document.getElementById("hobi").value;
-  let cita = document.getElementById("makanan fav").value;
+const dataQuiz = [
+  {
+    soal: "1. Hewan apa yang paling pendiam?",
+    pilihan: ["kucing", "semut", "ikan", "ayam"],
+    jawaban: ["semut"]
+  },
+  {
+    soal: "2. Dalam setahun, ada berapa bulan?",
+    pilihan: ["12", "11", "14", "10"],
+    jawaban: ["12"]
+  },
+  {
+    soal: "3. Apa yang naik tapi gapernah turun?",
+    pilihan: ["balon", "layangan", "umur", "harga makana"],
+    jawaban: ["umur"]
+  },
+  {
+    soal: "4. Siapa pacar nya giaela mimi (giā)?",
+    pilihan: ["SASUKE", "USUI", "KAISAR", "VANITAS"],
+    jawaban: ["SASUKE", "VANITAS"]
+  },
+  {
+    soal: "5. Kamu tau air terjun?",
+    pilihan: ["tau", "engga", "kok tanya saya"],
+    jawaban: ["kok tanya saya"]
+  }
+];
 
-  if (nama == "") {
-    alert("ehh namanya belum diisi!");
+let index = 0;
+let skor = 0;
+
+function tampilSoal() {
+  document.getElementById("jawaban").innerHTML = "";
+  let q = dataQuiz[index];
+  document.getElementById("soal").innerText = q.soal;
+  let html = "";
+  q.pilihan.forEach(p => {
+    html += `<button onclick="cekJawaban('${p}')">${p}</button>`;
+  });
+  document.getElementById("pilihan").innerHTML = html;
+}
+
+function cekJawaban(pilih) {
+  let q = dataQuiz[index];
+  let el = document.getElementById("jawaban");
+  if(q.jawaban.includes(pilih)){
+    skor += 20;
+    el.innerHTML = `<span class="benar">BENAR! +20 🎉</span>`;
+  } else {
+    el.innerHTML = `<span class="salah">SALAH! Jawabannya: ${q.jawaban.join(" / ")}</span>`;
+  }
+  document.getElementById("skor").innerText = skor;
+}
+
+function soalBerikutnya() {
+  index++;
+  if(index >= dataQuiz.length){
+    document.getElementById("soal").innerText = "GAME SELESAI! Skor akhir kamu: " + skor + " / 100";
+    document.getElementById("pilihan").innerHTML = "SS skor kamu, kirim ke Giaela! 😍";
     return;
   }
-
-  document.getElementById("hasil").style.display = "block";
-  document.getElementById("hasil").innerHTML =
-  "<h3>✨ Ini Biodata Kamu ✨</h3>" +
-  "<p><b>Nama:</b> " + nama + "</p>" +
-  "<p><b>Umur:</b> " + umur + " tahun</p>" +
-  "<p><b>Hobi:</b> " + hobi + "</p>" +
-  "<p><b>Cita-cita:</b> " + cita + "</p>" +
-  "<p><b>Kesimpulan:</b> Wah, " + nama + " yang hobinya " + hobi + " waw " + makanan fav + " senang kenalan💪</p>";
+  tampilSoal();
 }
+
+function ulang() {
+  index = 0; skor = 0;
+  document.getElementById("skor").innerText = 0;
+  tampilSoal();
+}
+
+tampilSoal();
 </script>
+
 </body>
 </html>
